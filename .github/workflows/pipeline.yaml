@@ -1,0 +1,24 @@
+name: CI pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:  # INDENTATION FIXED (It must be inside 'build')
+    - name: Checkout code
+      uses: actions/checkout@v4 # FIXED (v5 does not exist yet)
+    
+    - name: Set up Node.js 
+      uses: actions/setup-node@v4 # UPDATED (v4 is current)
+      with:
+        node-version: 18 # UPDATED (16 is end-of-life)
+
+    - name: Install dependencies
+      run: npm install # FIXED (Lowercase 'i')
+
+    - name: Run tests
+      run: npm test
